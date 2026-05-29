@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generátor dobré nálady</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        #quote-text {
+            font-size: 1.2rem;
+            color: #555;
+            min-height: 3.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        button {
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.3);
+        }
+
+        button:hover {
+            background-color: #f50057;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Generátor dobré nálady</h1>
+        <div id="quote-text">Klikni pro první povzbuzení!</div>
+        <button id="get-quote">Získat povzbuzení</button>
+    </div>
+
+    <script>
+        const quotes = [
+            "Dnes je skvělý den na to být šťastný!",
+            "Tvůj úsměv dokáže zázraky.",
+            "Jsi silnější, než si myslíš.",
+            "Každý krok vpřed se počítá.",
+            "Věř si, dokážeš cokoli."
+        ];
+
+        const quoteDisplay = document.getElementById('quote-text');
+        const button = document.getElementById('get-quote');
+
+        button.addEventListener('click', () => {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            quoteDisplay.textContent = quotes[randomIndex];
+
+            // Jednoduchá animace při změně textu
+            quoteDisplay.style.opacity = 0;
+            setTimeout(() => {
+                quoteDisplay.style.opacity = 1;
+            }, 50);
+        });
+
+        // Přidání CSS přechodu pro opacity
+        quoteDisplay.style.transition = 'opacity 0.3s ease-in-out';
+    </script>
+</body>
+</html>
