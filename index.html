@@ -64,6 +64,12 @@
         button:active {
             transform: translateY(0);
         }
+
+        #counter-text {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 1.5rem;
+        }
     </style>
 </head>
 <body>
@@ -72,6 +78,7 @@
         <h1>Generátor dobré nálady</h1>
         <div id="quote-text">Klikni pro první povzbuzení!</div>
         <button id="get-quote">Získat povzbuzení</button>
+        <div id="counter-text">Dnes jsi načerpal energii už 0-krát.</div>
     </div>
 
     <script>
@@ -85,8 +92,12 @@
 
         const quoteDisplay = document.getElementById('quote-text');
         const button = document.getElementById('get-quote');
+        const counterDisplay = document.getElementById('counter-text');
+        let pocitadlo = 0;
 
         button.addEventListener('click', () => {
+            pocitadlo++;
+            counterDisplay.textContent = `Dnes jsi načerpal energii už ${pocitadlo}-krát.`;
             const randomIndex = Math.floor(Math.random() * quotes.length);
             quoteDisplay.textContent = quotes[randomIndex];
 
