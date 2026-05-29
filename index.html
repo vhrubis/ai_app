@@ -70,6 +70,20 @@
             font-size: 0.9rem;
             margin-top: 1.5rem;
         }
+
+        #dog-container {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            animation: dog-move 3s ease-in-out infinite;
+        }
+
+        @keyframes dog-move {
+            0%, 100% { transform: translateY(-50%) translateX(0); }
+            50% { transform: translateY(-60%) translateX(-10px); }
+        }
     </style>
 </head>
 <body>
@@ -80,6 +94,8 @@
         <button id="get-quote">Získat povzbuzení</button>
         <div id="counter-text">Dnes jsi načerpal energii už 0-krát.</div>
     </div>
+
+    <div id="dog-container">🐕</div>
 
     <script>
         const quotes = [
